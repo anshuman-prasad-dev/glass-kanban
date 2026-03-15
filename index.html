@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glass Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="background-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Glass Kanban <span>✨</span></h1>
+      <p>A beautifully translucent task manager</p>
+    </header>
+
+    <main class="board">
+      
+      <!-- Todo Column -->
+      <div class="column" id="todo-col">
+        <div class="column-header">
+          <h2>To Do</h2>
+          <span class="task-count" id="todo-count">0</span>
+        </div>
+        <div class="task-list" id="todo-list" data-status="todo">
+          <!-- Tasks injected via JS -->
+        </div>
+        <button class="add-task-btn" onclick="app.openModal('todo')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Task
+        </button>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="column" id="progress-col">
+        <div class="column-header">
+          <h2>In Progress</h2>
+          <span class="task-count" id="progress-count">0</span>
+        </div>
+        <div class="task-list" id="progress-list" data-status="progress">
+          <!-- Tasks injected via JS -->
+        </div>
+        <button class="add-task-btn" onclick="app.openModal('progress')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Task
+        </button>
+      </div>
+
+      <!-- Done Column -->
+      <div class="column" id="done-col">
+        <div class="column-header">
+          <h2>Done</h2>
+          <span class="task-count" id="done-count">0</span>
+        </div>
+        <div class="task-list" id="done-list" data-status="done">
+          <!-- Tasks injected via JS -->
+        </div>
+        <button class="add-task-btn" onclick="app.openModal('done')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Task
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">New Task</h3>
+        <button class="close-btn" onclick="app.closeModal()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" />
+        <textarea id="task-desc" placeholder="Details (optional)..." rows="3"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="app.closeModal()">Cancel</button>
+        <button class="btn-save" onclick="app.saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
